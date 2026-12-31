@@ -629,41 +629,6 @@ body {
   margin: 0 0 10px;
 }
 
-.social-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-
-.social-link {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--text);
-  text-decoration: none;
-  font-family: "Cinzel", serif;
-  font-size: 0.78rem;
-  letter-spacing: 0.5px;
-  text-transform: lowercase;
-  transition: all 0.2s ease;
-}
-
-.social-icon {
-  width: 16px;
-  height: 16px;
-  display: block;
-}
-
-.social-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
 .scroll-top-btn {
   position: fixed;
   right: 18px;
