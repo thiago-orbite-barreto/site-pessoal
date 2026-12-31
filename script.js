@@ -610,6 +610,7 @@ function initContactForm() {
     const recaptchaKey = (form.dataset.recaptchaSiteKey || "").trim();
     const recaptchaVersion = (form.dataset.recaptchaVersion || "").trim().toLowerCase();
     const recaptchaInput = document.getElementById("recaptcha-token");
+    const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
     let isSubmitting = false;
 
     form.setAttribute("method", "POST");
@@ -639,6 +640,12 @@ function initContactForm() {
             input: document.getElementById("message"),
             minLength: 10,
             message: "Please write at least 10 characters."
+        },
+        consent: {
+            input: document.getElementById("consent"),
+            message: isEnglish
+                ? "You must authorize the use of your data for contact."
+                : "É necessário autorizar o uso dos seus dados para contato."
         }
     };
 
@@ -690,6 +697,12 @@ function initContactForm() {
         if (config.optional && value.length === 0) {
             setFieldState(config.input, true, "");
             return true;
+        }
+
+        if (key === "consent") {
+            const isValid = config.input.checked;
+            setFieldState(config.input, isValid, config.message);
+            return isValid;
         }
 
         if (key === "email") {
@@ -924,7 +937,9 @@ function initContactForm() {
 
         const isValid = validateForm();
         if (!isValid) {
-            setAlert("error", "Please review the highlighted fields.");
+            setAlert("error", isEnglish
+                ? "Please review the highlighted fields."
+                : "Revise os campos destacados antes de enviar.");
             return;
         }
 

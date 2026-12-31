@@ -116,7 +116,7 @@
         <h2 id="contact-panel-title">Formul&aacute;rio de contato</h2>
     </div>
 
-    <form class="contact-form" id="contact-form" action="https://formspree.io/f/mreakvvg" method="post" novalidate data-recaptcha-site-key="6LdNDwYtAAAAAKtaxwUln2LM80NXP7rtUu0dsc4W" data-recaptcha-version="v2">
+    <form class="contact-form" id="contact-form" action="https://formspree.io/f/mreakvvg" method="post" data-recaptcha-site-key="6LdNDwYtAAAAAKtaxwUln2LM80NXP7rtUu0dsc4W" data-recaptcha-version="v2">
         <div class="form-row">
             <div class="form-field">
                 <label for="full-name">Nome completo *</label>
@@ -158,9 +158,10 @@
 
         <div class="form-field consent-field">
             <label class="consent">
-                <input type="checkbox" name="consent" value="yes">
+                <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consent-error">
                 <span>Autorizo o uso dos meus dados para contato.</span>
             </label>
+            <small class="field-error" id="consent-error" aria-live="polite"></small>
         </div>
 
         <div class="hp-field" aria-hidden="true">
