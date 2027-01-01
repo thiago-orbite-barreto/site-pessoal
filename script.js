@@ -197,7 +197,7 @@ function updateFooterYearRange() {
             return;
         }
 
-        node.textContent = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
+        node.textContent = currentYear > startYear ? `${startYear} - ${currentYear}` : `${startYear}`;
     });
 }
 

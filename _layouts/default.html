@@ -141,7 +141,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; {{ site.title }} - 2026{% assign current_year = site.time | date: "%Y" | plus: 0 %}{% if current_year > 2026 %} - {{ current_year }}{% endif %}</p>
+    <p>&copy; {{ site.title }} - <span class="footer-year-range" data-start-year="2026">2026</span></p>
   </footer>
 
   <script src="{{ '/script.js' | relative_url }}"></script>
